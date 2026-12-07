@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Decolonising Cartography — Lamiya Ibrahim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e8d8b0;
+      overflow: hidden;
+      font-family: 'Fira Sans', sans-serif;
+    }
+
+    canvas {
+      display: block;
+      position: fixed;
+      top: 0; left: 0;
+    }
+
+    #ui-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ── TITLE (top centre) ───────────────────────────────────── */
+    #title-block {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    #title-block h1 {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1e0e00;
+      line-height: 1.2;
+    }
+
+    #title-block .author {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #7a5020;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ── ERA (top right) ─────────────────────────────────────── */
+    #year-display {
+      position: absolute;
+      top: 24px;
+      right: 36px;
+      text-align: right;
+    }
+
+    #year-display .era-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: #7a5020;
+      text-transform: uppercase;
+    }
+
+    #year-display #year-value {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #1e0e00;
+      line-height: 1;
+      margin-top: 3px;
+    }
+
+    /* ── LEGEND (bottom left) ────────────────────────────────── */
+    #legend {
+      position: absolute;
+      bottom: 28px;
+      left: 32px;
+      background: rgba(232, 216, 176, 0.82);
+      border: 1px solid rgba(80, 50, 10, 0.18);
+      border-radius: 4px;
+      padding: 14px 18px 12px 14px;
+      backdrop-filter: blur(2px);
+    }
+
+    #legend .legend-title {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(0,0,0,0.2);
+      padding-bottom: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .legend-item:last-child { margin-bottom: 0; }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .legend-text { display: flex; flex-direction: column; gap: 1px; }
+
+    .legend-empire {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    .legend-era {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+      color: #000000;
+    }
+
+    /* ── INSTRUCTIONS (bottom right) ────────────────────────── */
+    #instructions {
+      position: absolute;
+      bottom: 28px;
+      right: 36px;
+      text-align: right;
+    }
+
+    #instructions p {
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 400;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      color: #7a5020;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+
+    #instructions p span {
+      font-weight: 700;
+      color: #1e0e00;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ui-overlay">
+
+    <!-- TITLE -->
+    <div id="title-block">
+      <h1>Decolonising Cartography</h1>
+      <div class="author">by Lamiya Ibrahim</div>
+    </div>
+
+    <!-- ERA COUNTER -->
+    <div id="year-display">
+      <div class="era-label">Era</div>
+      <div id="year-value">1500s</div>
+    </div>
+
+    <!-- LEGEND -->
+    <div id="legend">
+      <div class="legend-title">Colonial Powers</div>
+
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#e8a020;box-shadow:0 0 5px #e8a02099;"></div>
+        <div class="legend-text">
+          <span class="legend-empire">British Empire</span>
+          <span class="legend-era">c. 1600s – 1900s &nbsp;·&nbsp; London</span>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#3a7fd5;box-shadow:0 0 5px #3a7fd599;"></div>
+        <div class="legend-text">
+          <span class="legend-empire">Spanish Empire</span>
+          <span class="legend-era">c. 1400s – 1800s &nbsp;·&nbsp; Madrid</span>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#2fba6a;box-shadow:0 0 5px #2fba6a99;"></div>
+        <div class="legend-text">
+          <span class="legend-empire">Portuguese Empire</span>
+          <span class="legend-era">c. 1400s – 1900s &nbsp;·&nbsp; Lisbon</span>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#c0392b;box-shadow:0 0 5px #c0392b99;"></div>
+        <div class="legend-text">
+          <span class="legend-empire">French Empire</span>
+          <span class="legend-era">c. 1500s – 1900s &nbsp;·&nbsp; Paris</span>
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#8e44ad;box-shadow:0 0 5px #8e44ad99;"></div>
+        <div class="legend-text">
+          <span class="legend-empire">Dutch Empire</span>
+          <span class="legend-era">c. 1600s – 1800s &nbsp;·&nbsp; Amsterdam</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div id="instructions">
+      <p><span>Click</span> — disturb colonial flows</p>
+      <p><span>Drag</span> — redirect routes</p>
+      <p><span>Space</span> — pause / resume</p>
+    </div>
+
+  </div>
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <!-- Tone.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
